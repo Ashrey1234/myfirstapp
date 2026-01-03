@@ -195,15 +195,30 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
                 SizedBox(
                   height: 55,
                   child: ElevatedButton(
-                    onPressed: _isFormValid() ? () => _bookAppointment() : null,
+                    onPressed: () {
+                      // Check if form is valid
+                      if (!_isFormValid()) {
+                        // Show error message
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('Please fill in all fields'),
+                            backgroundColor: Colors.red,
+                            duration: Duration(seconds: 2),
+                          ),
+                        );
+                        return;
+                      }
+                      _bookAppointment();
+                    },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue.shade700,
+                      backgroundColor: _isFormValid() 
+                          ? Colors.blue.shade700 
+                          : Colors.grey.shade400,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(15),
                       ),
                       elevation: 5,
-                      disabledBackgroundColor: Colors.grey.shade400,
                     ),
                     child: Text(
                       "Book Appointment",

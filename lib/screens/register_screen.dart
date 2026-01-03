@@ -10,6 +10,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
   String selectedRole = "Patient";
   final TextEditingController nameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController = TextEditingController();
+  bool _obscurePassword = true;
+  bool _obscureConfirmPassword = true;
 
   @override
   Widget build(BuildContext context) {
@@ -163,19 +167,33 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                     // Password Field
                     _buildTextField(
+                      controller: passwordController,
                       labelText: "Password",
                       icon: Icons.lock,
                       isTablet: isTablet,
-                      obscureText: true,
+                      obscureText: _obscurePassword,
+                      isPassword: true,
+                      onToggleVisibility: () {
+                        setState(() {
+                          _obscurePassword = !_obscurePassword;
+                        });
+                      },
                     ),
                     SizedBox(height: screenHeight * 0.02),
 
                     // Confirm Password Field
                     _buildTextField(
+                      controller: confirmPasswordController,
                       labelText: "Confirm Password",
                       icon: Icons.lock_outline,
                       isTablet: isTablet,
-                      obscureText: true,
+                      obscureText: _obscureConfirmPassword,
+                      isPassword: true,
+                      onToggleVisibility: () {
+                        setState(() {
+                          _obscureConfirmPassword = !_obscureConfirmPassword;
+                        });
+                      },
                     ),
                     SizedBox(height: screenHeight * 0.03),
 
@@ -277,6 +295,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
     required IconData icon,
     required bool isTablet,
     bool obscureText = false,
+    bool isPassword = false,
+    VoidCallback? onToggleVisibility,
   }) {
     return Container(
       decoration: BoxDecoration(
@@ -302,6 +322,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
             color: Colors.blue.shade700,
             size: isTablet ? 28 : 24,
           ),
+          suffixIcon: isPassword
+              ? IconButton(
+                  icon: Icon(
+                    obscureText ? Icons.visibility_off : Icons.visibility,
+                    color: Colors.blue.shade700,
+                    size: isTablet ? 28 : 24,
+                  ),
+                  onPressed: onToggleVisibility,
+                )
+              : null,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
             borderSide: BorderSide.none,
@@ -315,5 +345,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    super.dispose();
   }
 }
